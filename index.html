@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Raksha Bandhan — Surprise</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+  <div class="sparkles">
+    <div class="sparkle"></div><div class="sparkle"></div>
+    <div class="sparkle"></div><div class="sparkle"></div>
+  </div>
+
+  <main class="container">
+    <h1>Happy Raksha Bandhan</h1>
+    <h2>To my Dearest Didi Ki Bahen</h2>
+
+    <div class="envelope-wrap">
+      <div class="envelope" id="envelope">
+        <div class="flap" id="flap"></div>
+        <div class="body"></div>
+        <div class="seal"></div>
+        <div class="letter" id="letter">
+          <p class="letter-line">A little surprise for you…</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn" id="openButton">
+      <span class="ripple-target"></span>
+      Click to open your surprise
+    </button>
+    <a href="moment.html">See Special BGMI Moment</a>
+    <audio id="bgMusic" src="bgmi-music.mp3" autoplay loop></audio>
+    <script>
+      // Try to play automatically, but if blocked, play on first click anywhere
+      window.addEventListener('DOMContentLoaded', function() {
+        var audio = document.getElementById('bgMusic');
+        var played = false;
+        function tryPlay() {
+          if (!played) {
+            audio.play();
+            played = true;
+          }
+        }
+        audio.play().catch(function() {
+          document.body.addEventListener('click', tryPlay, { once: true });
+        });
+      });
+    </script>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

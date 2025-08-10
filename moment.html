@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Special BGMI Moment</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      background: linear-gradient(135deg, #232526 0%, #414345 100%);
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .moment-card {
+      background: rgba(34,34,34,0.85);
+      border-radius: 18px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+      padding: 2.5rem 2rem;
+      max-width: 420px;
+      text-align: center;
+      position: relative;
+    }
+    .bgmi-logo {
+      width: 90px;
+      margin-bottom: 1.2rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(255,255,255,0.08);
+    }
+    .moment-title {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      letter-spacing: 1px;
+      color: #ffe259;
+      text-shadow: 0 2px 8px #0006;
+    }
+    .moment-text {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      color: #fffbe7;
+    }
+    .moment-video {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 2px 12px #0005;
+    }
+    .btn {
+      background: linear-gradient(90deg, #ffe259 0%, #ffa751 100%);
+      color: #232526;
+      border: none;
+      border-radius: 8px;
+      padding: 0.7rem 1.5rem;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s;
+      box-shadow: 0 2px 8px #0003;
+    }
+    .btn:hover {
+      background: linear-gradient(90deg, #ffa751 0%, #ffe259 100%);
+    }
+  </style>
+</head>
+<body>
+  <div class="moment-card">
+    <img src="https://static.wikia.nocookie.net/pubgbattlegrounds/images/7/7e/BGMI_Logo.png" alt="BGMI Logo" class="bgmi-logo" />
+    <div class="moment-title">Special BGMI Moment</div>
+    <div class="moment-text">
+      Jab hum sab rush karke mar jaate the, tab aap banti thi ham sabki life saver.<br>
+      Hamari asli <b>Recall Master Queen</b>!<br>
+      Aapke bina toh hamari squad adhoori hai.<br>
+      <b>Sabse khaas BGMI yaadein aapke sath hi hain! 👑❤️</b>
+    </div>
+    <button class="btn" onclick="window.location.href='index.html'">Back to Home</button>
+  </div>
+  <audio id="bgMusic" src="bgmi-music.mp3" autoplay loop></audio>
+  <script>
+    // Try to play automatically, but if blocked, play on first click anywhere
+    window.addEventListener('DOMContentLoaded', function() {
+      var audio = document.getElementById('bgMusic');
+      var played = false;
+      function tryPlay() {
+        if (!played) {
+          audio.play();
+          played = true;
+        }
+      }
+      audio.play().catch(function() {
+        document.body.addEventListener('click', tryPlay, { once: true });
+      });
+    });
+  </script>
+</body>
+</html>

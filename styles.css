@@ -1,0 +1,95 @@
+:root{
+  --accent:#d4af37;
+  --accent-dark:#c39b2b;
+  --bg1: #f9d5e5;
+  --bg2: #f1e0e0;
+  --muted:#6b5b5b;
+  --glass: rgba(255,255,255,0.7);
+  --card-shadow: 0 10px 30px rgba(30,30,30,0.12);
+  --radius:14px;
+}
+
+/* Page layout */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, Arial, sans-serif;
+  background: linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:#4b3d3d;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  min-height:100vh;
+}
+
+/* sparkles */
+.sparkles{position:fixed;inset:0;pointer-events:none;z-index:0}
+.sparkle{
+  position:absolute;
+  width:14px;height:14px;border-radius:50%;
+  background: radial-gradient(circle,#fff 0%, rgba(255,255,255,0) 60%);
+  opacity:0.6;filter:blur(2px);
+  animation: float 6s infinite;
+}
+.sparkle:nth-child(1){left:6%;top:18%;animation-delay:0s}
+.sparkle:nth-child(2){left:88%;top:28%;animation-delay:1.2s}
+.sparkle:nth-child(3){left:32%;top:52%;animation-delay:2.1s}
+.sparkle:nth-child(4){left:62%;top:72%;animation-delay:3.4s}
+@keyframes float{0%{transform:translateY(0) scale(.9)}50%{transform:translateY(-18px) scale(1.05)}100%{transform:translateY(0) scale(.9)}}
+
+/* container */
+.container{z-index:2;max-width:1100px;width:100%;padding:28px;display:block;text-align:center}
+h1{margin:0;font-size:clamp(20px,3.2vw,36px);color:#c0392b;text-shadow:0 6px 18px rgba(0,0,0,0.08)}
+h2{margin-top:4px;font-size:16px;color:#8e44ad}
+
+/* envelope */
+.envelope-wrap{display:flex;justify-content:center;margin:20px 0}
+.envelope{width:260px;height:160px;border-radius:12px;background:linear-gradient(180deg,#fff,#fffef7);border:3px solid var(--accent);box-shadow:var(--card-shadow);position:relative;overflow:visible}
+.flap{position:absolute;left:0;right:0;height:86px;background:linear-gradient(180deg,#ffb6d0,#ffd1e6);top:-86px;border-top-left-radius:12px;border-top-right-radius:12px;transform-origin:center bottom;box-shadow:0 12px 30px rgba(0,0,0,0.08)}
+.body{height:100%}
+.seal{position:absolute;width:34px;height:34px;border-radius:50%;background:linear-gradient(180deg,#f6d365,#d4af37);left:calc(50% - 17px);top:20px;border:3px solid rgba(0,0,0,0.06)}
+.letter{position:absolute;left:20px;right:20px;bottom:14px;background:linear-gradient(180deg,#fff,#fff);padding:12px;border-radius:8px;transform:translateY(80%);box-shadow:0 8px 16px rgba(0,0,0,0.06)}
+.letter .letter-line{opacity:0;margin:0;font-weight:600}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;background:var(--accent);color:#fff;border-radius:10px;border:none;cursor:pointer;font-weight:600;box-shadow:0 12px 20px rgba(0,0,0,0.12);position:relative;overflow:hidden}
+.btn:hover{background:var(--accent-dark)}
+.btn .ripple-target{position:absolute;inset:0;pointer-events:none}
+.btn.accent{background:#8e44ad}
+
+/* letter page */
+.letter-page .card{max-width:760px;margin:28px auto;background:var(--glass);padding:26px;border-radius:16px;box-shadow:var(--card-shadow);backdrop-filter: blur(6px)}
+.letter-content p{margin:14px 0;font-size:16px;color:var(--muted)}
+
+/* rakhi designer layout */
+.rakhi-page .designer-grid{display:grid;grid-template-columns:360px 1fr;gap:22px;align-items:start;margin-top:20px}
+.controls{background:var(--glass);padding:18px;border-radius:12px;box-shadow:var(--card-shadow)}
+.preview-area{display:flex;align-items:center;justify-content:center}
+.preview-card{background:white;padding:18px;border-radius:12px;box-shadow:var(--card-shadow);width:100%;max-width:520px}
+.muted{color:var(--muted);margin:6px 0}
+.small{font-size:12px}
+
+/* chips */
+.chip{display:inline-block;padding:8px 12px;margin:6px;border-radius:999px;border:1px solid rgba(0,0,0,0.06);background:#fff;cursor:pointer}
+.chip.active{box-shadow:0 8px 18px rgba(0,0,0,0.08);transform:translateY(-4px);border-color:var(--accent)}
+
+/* swatches */
+.swatches{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.color-swatch{width:36px;height:36px;border-radius:8px;border:2px solid rgba(255,255,255,0.6);cursor:pointer;box-shadow:0 6px 12px rgba(0,0,0,0.08)}
+.custom-color{display:flex;align-items:center;gap:10px;margin:10px 0}
+input[type=color]{width:42px;height:42px;border-radius:8px;border:0;padding:0}
+
+/* preview canvas */
+#previewWrap{display:flex;align-items:center;justify-content:center;padding:16px}
+canvas{background:linear-gradient(180deg,#fff,#fffef9);border-radius:12px;box-shadow:0 12px 24px rgba(0,0,0,0.06);}
+
+/* responsive */
+@media (max-width:900px){
+  .rakhi-page .designer-grid{grid-template-columns:1fr;max-width:880px;margin:0 auto}
+  .envelope{width:200px;height:135px}
+}
+
+/* small helpers */
+.control-actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}

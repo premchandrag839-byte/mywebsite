@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Design Your Rakhi</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+  <div class="sparkles">
+    <div class="sparkle"></div><div class="sparkle"></div>
+    <div class="sparkle"></div><div class="sparkle"></div>
+  </div>
+
+  <main class="container rakhi-page">
+    <h1>Design Your Rakhi</h1>
+
+    <div class="designer-grid">
+      <section class="controls">
+        <h3>Shape</h3>
+        <div class="shape-options">
+          <button class="chip" data-shape="circle">Circle</button>
+          <button class="chip" data-shape="star">Star</button>
+          <button class="chip" data-shape="flower">Flower</button>
+          <button class="chip" data-shape="mandala">Mandala</button>
+        </div>
+
+        <h3>Border</h3>
+        <div class="border-options">
+          <button class="chip" data-border="thin">Thin</button>
+          <button class="chip" data-border="thick">Thick</button>
+          <button class="chip" data-border="dotted">Dotted</button>
+          <button class="chip" data-border="glow">Glow</button>
+        </div>
+
+        <h3>Colors</h3>
+        <div id="swatches" class="swatches"></div>
+        <div class="custom-color">
+          <input id="colorPicker" type="color" value="#e74c3c" />
+          <label for="colorPicker">Pick custom</label>
+        </div>
+
+        <h3>Size</h3>
+        <input id="sizeRange" type="range" min="50" max="300" value="140" />
+
+        <div class="control-actions">
+          <button class="btn" id="randomizeBtn">Randomize</button>
+          <button class="btn accent" id="downloadButton">Download Rakhi</button>
+          <button class="btn" id="viewMessageBtn">View Message Again</button>
+        </div>
+      </section>
+
+      <section class="preview-area">
+        <div class="preview-card">
+          <p class="muted">Preview</p>
+          <div id="previewWrap">
+            <canvas id="rakhiCanvas" width="400" height="400"></canvas>
+          </div>
+          <p class="muted small">Tip: Click shapes & colors to see animated preview. Use download to save PNG.</p>
+        </div>
+      </section>
+    </div>
+
+    <button class="btn accent" onclick="window.location.href='moment.html'">
+      Go to BGMI Special Moment
+    </button>
+  </main>
+
+  <audio id="bgMusic" src="bgmi-music.mp3" autoplay loop></audio>
+  <script>
+    // Try to play automatically, but if blocked, play on first click anywhere
+    window.addEventListener('DOMContentLoaded', function() {
+      var audio = document.getElementById('bgMusic');
+      var played = false;
+      function tryPlay() {
+        if (!played) {
+          audio.play();
+          played = true;
+        }
+      }
+      audio.play().catch(function() {
+        document.body.addEventListener('click', tryPlay, { once: true });
+      });
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
